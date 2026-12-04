@@ -1,34 +1,36 @@
+
 name: Compile SSC Physics Book
 
 on:
-push:
-branches:
-- main
-paths:
-- '**.tex'
-- '.github/workflows/compile-physics.yml'
-workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'SSC-Physics-Note.tex'
+      - '.github/workflows/compile-physics.yml'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Compile Physics Book
-    uses: xu-cheng/latex-action@v3
-    with:
-      root_file: SSC-Physics-Note.tex
-      compiler: pdflatex
-      args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: SSC-Physics-Note.tex
+          compiler: pdflatex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
-  - name: Commit updated PDF
-    uses: stefanzweifel/git-auto-commit-action@v5
-    with:
-      commit_message: "Auto-update Physics Book PDF"
-      file_pattern: SSC-Physics-Note.pdf
+      - name: Commit updated PDF
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Automatically update Physics PDF"
+          file_pattern: SSC-Physics-Note.pdf
+          
