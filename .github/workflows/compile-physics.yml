@@ -5,7 +5,7 @@ push:
 branches:
 - main
 paths:
-- 'SSC_Physics_Book.tex'
+- '**.tex'
 - '.github/workflows/compile-physics.yml'
 workflow_dispatch:
 
@@ -20,15 +20,15 @@ steps:
   - name: Checkout repository
     uses: actions/checkout@v4
 
-  - name: Compile LaTeX to PDF
+  - name: Compile Physics Book
     uses: xu-cheng/latex-action@v3
     with:
-      root_file: SSC_Physics_Book.tex
+      root_file: SSC-Physics-Note.tex
       compiler: pdflatex
       args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
   - name: Commit updated PDF
     uses: stefanzweifel/git-auto-commit-action@v5
     with:
-      commit_message: "Auto-update compiled Physics book PDF"
-      file_pattern: SSC_Physics_Book.pdf
+      commit_message: "Auto-update Physics Book PDF"
+      file_pattern: SSC-Physics-Note.pdf
