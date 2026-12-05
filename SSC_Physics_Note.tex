@@ -1,0 +1,302 @@
+% ============================================================
+%  SSC PHYSICS (NCTB, Bangladesh) -- Formula, Graph & Derivation Book
+%  Author: Mohammad Marshad Bin Khaled
+%  Compile with: pdflatex (run twice)
+%  Optional: put your own cover image as  cover_art.png  next to
+%  this file; it will replace the built-in emblem automatically.
+% ============================================================
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fix-cm}
+\usepackage{xcolor,graphicx,float,booktabs,array,enumitem,fancyhdr,titlesec,microtype}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,calc,arrows.meta,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% ---------- units / shortcuts ----------
+\newcommand{\un}[1]{\,\mathrm{#1}}
+\newcommand{\fm}[2]{\par\noindent\textbf{#1:}\quad $\displaystyle #2$\par\vspace{1pt}}
+
+% ---------- boxes (black & white) ----------
+\newtcolorbox{formulabox}[1][Formula Sheet]{breakable,enhanced,fontupper=\small,colback=gray!7,colframe=black,
+  fonttitle=\bfseries,title={#1},boxrule=0.8pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{propbox}{breakable,enhanced,colback=white,colframe=black,boxrule=0.6pt,arc=0pt,
+  fonttitle=\bfseries,title={Verbal proportionalities},left=6pt,right=6pt}
+\newtcolorbox{trickbox}{breakable,enhanced,colback=black!10,colframe=black,boxrule=0.6pt,arc=3pt,
+  fonttitle=\bfseries,title={Graph-identification tricks},left=6pt,right=6pt}
+\newtcolorbox{deriv}[1]{breakable,enhanced,colback=white,colframe=black!60,boxrule=0.5pt,arc=1pt,
+  fonttitle=\bfseries,title={Derivation: #1},left=6pt,right=6pt}
+\newtcolorbox{notebox}[1][Remember]{breakable,enhanced,colback=white,colframe=black,boxrule=0.4pt,
+  sharp corners,fonttitle=\bfseries,title={#1},left=6pt,right=6pt}
+
+% ---------- graph helper ----------
+\pgfplotsset{gstyle/.style={width=0.72\linewidth,height=4.6cm,axis lines=left,
+  xtick=\empty,ytick=\empty,every axis plot/.append style={thick,black},
+  xlabel style={at={(1,0)},anchor=north east},ylabel style={at={(0,1)},anchor=south,rotate=-90,yshift=-2pt},
+  legend style={font=\scriptsize,draw=none,fill=none},clip=false,enlargelimits=0.04}}
+% \gr{xlabel}{ylabel}{caption}{plot code}
+\newcommand{\gr}[4]{\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[gstyle,xlabel={#1},ylabel={#2}]#4\end{axis}\end{tikzpicture}\caption{#3}\end{figure}}
+
+% ---------- headers, chapters ----------
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE]{\small\nouppercase{\leftmark}}\fancyhead[RO]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\chapter}[display]{\bfseries}{\Large CHAPTER \thechapter}{8pt}{\Huge}[\vspace{2pt}\titlerule\vspace{6pt}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+
+\tikzset{ray/.style={thick,-{Stealth[length=2mm]}},dray/.style={thick,dashed},
+ objarrow/.style={ultra thick,-{Stealth[length=2.2mm]}}}
+\newcommand{\concavebase}{\draw[thin] (-7,0)--(2.6,0); \draw[thick] (-4,0) ++(-30:4) arc (-30:30:4);
+ \fill (0,0) circle (0.07) node[below right]{\scriptsize $P$}; \fill (-2,0) circle (0.07) node[below]{\scriptsize $F$};
+ \fill (-4,0) circle (0.07) node[below]{\scriptsize $C$};}
+\newcommand{\concavereal}[1]{\begin{tikzpicture}[scale=0.8]\concavebase
+ \pgfmathsetmacro{\uu}{#1}\pgfmathsetmacro{\vv}{\uu*2/(\uu-2)}\pgfmathsetmacro{\hh}{-0.8*\vv/\uu}
+ \draw[objarrow] (-\uu,0)--(-\uu,0.8); \draw[objarrow] (-\vv,0)--(-\vv,\hh);
+ \draw[ray] (-\uu,0.8)--(0,0.8); \draw[ray] (0,0.8)--(-\vv,\hh);
+ \draw[ray] (-\uu,0.8)--(0,0); \draw[ray] (0,0)--(-\vv,\hh);\end{tikzpicture}}
+\newcommand{\concavevirtual}{\begin{tikzpicture}[scale=0.8]\concavebase
+ \draw[objarrow] (-1,0)--(-1,0.8); \draw[objarrow,dashed] (2,0)--(2,1.6);
+ \draw[ray] (-1,0.8)--(0,0.8); \draw[ray] (0,0.8)--(-4,-0.8); \draw[dray] (0,0.8)--(2,1.6);
+ \draw[ray] (-1,0.8)--(0,0); \draw[ray] (0,0)--(-2,-1.6); \draw[dray] (0,0)--(2,1.6);\end{tikzpicture}}
+\newcommand{\convexdiag}{\begin{tikzpicture}[scale=1.15]
+ \draw[thin] (-6,0)--(5,0); \draw[thick] (4,0) ++(150:4) arc (150:210:4);
+ \fill (0,0) circle (0.07) node[below left]{\scriptsize $P$}; \fill (2,0) circle (0.07) node[below]{\scriptsize $F$};
+ \fill (4,0) circle (0.07) node[below]{\scriptsize $C$};
+ \draw[objarrow] (-4,0)--(-4,0.8); \draw[objarrow,dashed] (1.333,0)--(1.333,0.267);
+ \draw[ray] (-4,0.8)--(0,0.8); \draw[ray] (0,0.8)--(-3,2.0); \draw[dray] (0,0.8)--(2,0);
+ \draw[ray] (-4,0.8)--(0,0); \draw[ray] (0,0)--(-4,-0.8); \draw[dray] (0,0)--(1.5,0.3);\end{tikzpicture}}
+\newcommand{\convexlensbase}{\draw[thin] (-7,0)--(7,0);
+ \draw[thick,fill=gray!15] (0,-2.2) .. controls (0.45,-1) and (0.45,1) .. (0,2.2) .. controls (-0.45,1) and (-0.45,-1) .. cycle;
+ \foreach \x/\l in {-4/{$2F$},-2/{$F$},2/{$F'$},4/{$2F'$}}{\fill (\x,0) circle (0.06) node[below]{\scriptsize \l};}}
+\newcommand{\lensreal}[1]{\begin{tikzpicture}[scale=0.55]\convexlensbase
+ \pgfmathsetmacro{\uu}{#1}\pgfmathsetmacro{\vv}{\uu*2/(\uu-2)}\pgfmathsetmacro{\hh}{-0.8*\vv/\uu}
+ \draw[objarrow] (-\uu,0)--(-\uu,0.8); \draw[objarrow] (\vv,0)--(\vv,\hh);
+ \draw[ray] (-\uu,0.8)--(0,0.8); \draw[ray] (0,0.8)--(\vv,\hh);
+ \draw[ray] (-\uu,0.8)--(0,0); \draw[ray] (0,0)--(\vv,\hh);\end{tikzpicture}}
+\newcommand{\lensvirtual}{\begin{tikzpicture}[scale=0.55]\convexlensbase
+ \draw[objarrow] (-1,0)--(-1,0.8); \draw[objarrow,dashed] (-2,0)--(-2,1.6);
+ \draw[ray] (-1,0.8)--(0,0.8); \draw[ray] (0,0.8)--(4,-0.8); \draw[dray] (0,0.8)--(-2,1.6);
+ \draw[ray] (-1,0.8)--(0,0); \draw[ray] (0,0)--(2,-1.6); \draw[dray] (-1,0.8)--(-2,1.6);\end{tikzpicture}}
+\newcommand{\concavelens}{\begin{tikzpicture}[scale=0.55]\draw[thin] (-7,0)--(7,0);
+ \draw[thick,fill=gray!15] (0.35,2.2) .. controls (0,0.6) and (0,-0.6) .. (0.35,-2.2) -- (-0.35,-2.2) .. controls (0,-0.6) and (0,0.6) .. (-0.35,2.2) -- cycle;
+ \foreach \x/\l in {-2/{$F$},2/{$F'$}}{\fill (\x,0) circle (0.06) node[below]{\scriptsize \l};}
+ \draw[objarrow] (-4,0)--(-4,0.8); \draw[objarrow,dashed] (-1.333,0)--(-1.333,0.267);
+ \draw[ray] (-4,0.8)--(0,0.8); \draw[ray] (0,0.8)--(3,2.0); \draw[dray] (0,0.8)--(-2,0);
+ \draw[ray] (-4,0.8)--(0,0); \draw[ray] (0,0)--(3,-0.6);\end{tikzpicture}}
+
+\newtcolorbox{defbox}{breakable,enhanced,fontupper=\small,colback=white,colframe=black,boxrule=0.6pt,arc=2pt,
+  fonttitle=\bfseries,title={Key Definitions},left=6pt,right=6pt}
+\newtcolorbox{exbox}[1]{breakable,enhanced,fontupper=\small,colback=gray!4,colframe=black!70,boxrule=0.4pt,sharp corners,
+  fonttitle=\bfseries,title={Worked Example #1},left=6pt,right=6pt}
+\newcommand{\dt}[2]{\item \textbf{#1:} #2}
+\title{Physics}
+\author{Mohammad Marshad Bin Khaled}
+\date{}
+
+\begin{document}
+\frontmatter
+% ================= COVER =================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.6cm}
+{\fontsize{34}{40}\selectfont\bfseries Physics for SSC}\\[0.5cm]
+{\Large\bfseries A Companion Note: Formulas, Diagrams and Derivations}\\[1.1cm]
+{\Large Mohammad Marshad Bin Khaled}\\[0.6cm]
+{\Large December 2026}\\[1.8cm]
+% ---- Newton's cradle drawn in the constellation style ----
+\begin{tikzpicture}[scale=1.3,line cap=round,line join=round]
+  % frame
+  \draw[line width=2.2pt] (-5,0.2) -- (5,0.2);
+  \draw[line width=2.2pt] (-4.6,0.2) -- (-4.6,4.6);
+  \draw[line width=2.2pt] (4.6,0.2) -- (4.6,4.6);
+  \draw[line width=2.2pt] (-4.6,4.6) -- (4.6,4.6);
+  % swing path (dashed) and the empty rest position of the lifted ball
+  \draw[->,dashed,line width=1pt] (-2,4.6) ++(-130:3.6) arc (-130:-96:3.6);
+  \draw[dashed,line width=1pt] (-2,1.0) circle (0.5);
+  % resting balls with strings
+  \foreach \x in {-1,0,1,2}{
+    \draw[line width=1.6pt] (\x,4.6) -- (\x,1.0);
+    \fill (\x,1.0) circle (0.5);
+    \fill (\x,4.6) circle (0.09);
+  }
+  % lifted ball
+  \draw[line width=1.6pt] (-2,4.6) -- ($(-2,4.6)+(-130:3.6)$);
+  \fill ($(-2,4.6)+(-130:3.6)$) circle (0.5);
+  \fill (-2,4.6) circle (0.09);
+  % small stars (dots) for the constellation feel
+  \foreach \p in {(-4.6,4.6),(4.6,4.6),(-4.6,0.2),(4.6,0.2)}{\fill \p circle (0.11);}
+  \node at (0,-0.55) {\small\itshape conservation of momentum and energy};
+\end{tikzpicture}
+\vfill
+\raggedright
+This note is dedicated to all SSC candidates preparing for Physics under the NCTB syllabus. It is not a replacement for the textbook; it is a revision companion that gathers formula sheets, definitions, diagrams, worked examples and derivations chapter by chapter. I recommend printing it and solving every example yourself.
+
+\medskip
+{\itshape Chapters 1--14 follow the order of the NCTB Class 9--10 Physics textbook. Please check every definition and value against your own edition of the textbook before the examination.}
+
+\medskip
+{\itshape This PDF is freely available on GitHub, where new versions will also be posted: \url{https://github.com/MARS02isfromMARS/SSC-Physics-Note}\ \ Any edit, correction or suggestion is appreciated!}
+
+\vspace{0.8cm}
+\small Typeset in \LaTeX.
+\end{titlepage}
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+I faced some serious problems while dealing with the NCTB Physics book. It did not explain how graphs actually work mathematically, and it never taught how to \emph{guess a curve} when a graph is shown without its equation. In the book a graph is simply drawn, as if every student already knows why a straight line is a straight line and why another curve bends the way it does. For a student who is meeting this idea for the first time, that is a real gap.
+
+There were more problems, and I wrote this note to fix them one by one:
+\begin{itemize}
+\item \textbf{Formulas are scattered.} A formula appears inside a paragraph, then again in a worked example, then in a summary. There was no place where every formula of a chapter sat together with its name and unit.
+\item \textbf{Proportionalities are hidden.} The book states a law in words (``directly proportional to \ldots'') but does not tell you how that sentence turns into $y\propto x$, then into $y=kx$, then into a graph through the origin.
+\item \textbf{Graph questions feel like guesswork.} Examination questions give a graph and ask which quantity is on which axis, what the slope means, or what the area means. The textbook never teaches a method to answer them.
+\item \textbf{Slope and area are not explained.} Why is the slope of a $v$--$t$ graph the acceleration? Why is its area the displacement? Units reveal the answer, but the book does not show it.
+\item \textbf{Derivations are not collected.} Boards ask for derivations. Having them in one pattern at the end of each chapter makes revision faster.
+\item \textbf{No unified revision tool.} After finishing a chapter a student has no single sheet to read the night before an exam.
+\end{itemize}
+This note therefore begins with a short chapter, \emph{How Graphs Work}, which teaches the mathematics behind every graph in the syllabus using only $y=mx+c$, powers and reciprocals. After that, every chapter follows the textbook order and is organised like this:
+\begin{enumerate}
+\item \textbf{First page: the complete formula sheet of the chapter.} Every formula, including the ones that are only hidden inside the text of the textbook (unit conversions, special cases, relations such as $n=\lambda_{air}/\lambda_{medium}$), is collected at the very beginning.
+\item Key ideas in the textbook's sequence.
+\item Verbal proportionalities, translated into symbols.
+\item Diagrams (for reflection and refraction of light) and graphs \emph{only} where the textbook actually uses them.
+\item Derivations asked in the board examination.
+\end{enumerate}
+I tried to stay strictly within the NCTB syllabus. SI units are used throughout, and for mirrors and lenses the textbook's real-is-positive sign convention is followed. Values such as $g=9.8\un{m\,s^{-2}}$ and $c=3\times10^{8}\un{m\,s^{-1}}$ are used. Please check numerical values against your own edition. If you find a mistake, tell me, because a note like this improves only through correction.
+
+\vspace{1cm}
+\hfill\textit{Mohammad Marshad Bin Khaled}
+
+\tableofcontents
+
+\mainmatter
+
+% ================= PART 0 : HOW GRAPHS WORK =================
+\chapter*{How Graphs Work}
+\addcontentsline{toc}{chapter}{How Graphs Work (Read This First)}
+\markboth{How Graphs Work}{How Graphs Work}
+
+\section*{1. What a graph really is}
+A graph is a picture of an equation. If two quantities are linked by a rule $y=f(x)$, then every pair $(x,y)$ that obeys the rule is a point, and the graph is the collection of all those points. Reading a graph means working backwards: seeing the shape and recovering the rule.
+
+\section*{2. Proportional means a straight line through the origin}
+``$y$ is directly proportional to $x$'' is written $y\propto x$. The symbol $\propto$ hides a constant: $y=kx$. This is the equation of a straight line through $(0,0)$ with slope $k$. Examples: $s=vt$, $V=IR$, $F=ma$, $Q=CV$. In each case the constant ($v$, $R$, $m$, $C$) is the slope.
+
+``$y$ is inversely proportional to $x$'' is $y\propto 1/x$, so $y=k/x$, i.e.\ $xy=k$. The product is constant. Its graph is a hyperbola: it falls quickly, then slowly, and never touches either axis. Examples: $a=F/m$ and $\lambda=v/f$.
+
+\section*{3. The general straight line: $y=mx+c$}
+\begin{itemize}
+\item $m$ is the \textbf{slope}: how much $y$ changes when $x$ increases by 1. Slope $=\dfrac{\Delta y}{\Delta x}$.
+\item $c$ is the \textbf{intercept}: the value of $y$ when $x=0$.
+\end{itemize}
+Compare $v=u+at$ with $y=mx+c$. Here $y=v$, $x=t$, $m=a$, $c=u$. That is why the $v$--$t$ graph is a straight line, why its slope is the acceleration, and why it starts at height $u$ on the $v$-axis. Likewise $L=L_0+\alpha L_0\theta$ gives intercept $L_0$ and slope $\alpha L_0$.
+
+\section*{4. Slope and area from the units}
+\textbf{Slope has the units of ($y$ unit)/($x$ unit).} For a $v$--$t$ graph: $\mathrm{m\,s^{-1}}/\mathrm{s}=\mathrm{m\,s^{-2}}$, which is acceleration. For $V$--$I$: $\mathrm{V/A}=\Omega$, resistance.
+
+\textbf{Area has the units of ($y$ unit)$\times$($x$ unit).} For $v$--$t$: $\mathrm{m\,s^{-1}}\times\mathrm{s}=\mathrm m$, displacement. For $F$--$s$: $\mathrm N\times\mathrm m=\mathrm J$, work. For $I$--$t$: $\mathrm A\times\mathrm s=\mathrm C$, charge.
+
+\textbf{Trick:} whenever you are asked ``what does the slope (or area) represent?'', divide (or multiply) the two axis units and name the quantity with that unit.
+
+\section*{5. Powers: $y=kx^{n}$}
+Many physics laws are power laws.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule \textbf{Power} & \textbf{Shape} & \textbf{Examples}\\ \midrule
+$n=1$ & line through origin & $V=IR$, $F=ma$\\
+$n=2$ & parabola, opens up & $s=\tfrac12at^{2}$, $E_k=\tfrac12mv^{2}$, $P=I^{2}R$\\
+$n=\tfrac12$ & parabola on its side & $v=\sqrt{2gh}$\\
+$n=-1$ & hyperbola & $\lambda=v/f$, $P=V^{2}/R$ (in $R$), $R\propto1/A$\\
+$n=-2$ & steeper hyperbola & Coulomb, gravitation, intensity\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{6. Straightening a curve (linearisation)}
+A straight line is easy to recognise; a curve is not. So if you suspect $y=kx^{n}$, plot $y$ against $x^{n}$. If the result is a straight line through the origin, the guess is right and the slope is $k$.
+\begin{itemize}
+\item Suspect $y\propto x^{2}$ $\Rightarrow$ plot $y$ vs $x^{2}$. (Plot $E_k$ vs $v^{2}$: slope $\tfrac12m$.)
+\item Suspect $y\propto1/x$ $\Rightarrow$ plot $y$ vs $1/x$. (Plot $a$ vs $1/m$: slope $F$.)
+\item Suspect $y\propto1/x^{2}$ $\Rightarrow$ plot $y$ vs $1/x^{2}$.
+\item Suspect $y\propto\sqrt x$ $\Rightarrow$ plot $y^{2}$ vs $x$.
+\end{itemize}
+
+\section*{7. How to guess a curve (step-by-step method)}
+Given a graph with no equation, follow these steps.
+\begin{enumerate}
+\item \textbf{Read the axes.} Write the quantities and their units.
+\item \textbf{Does it pass through the origin?} If yes, $y=0$ when $x=0$, so no constant term. If it starts above the origin, there is a positive $c$ (an initial value). If it starts below, $c$ is negative.
+\item \textbf{Straight or curved?} Straight means $y=mx+c$ and the slope is constant. Curved means a power law or an exponential.
+\item \textbf{If curved, is it rising or falling?}
+  \begin{itemize}
+  \item Rising and getting steeper, starting from the origin: parabola, $y\propto x^{2}$.
+  \item Rising but flattening: $y\propto\sqrt x$ (or saturation).
+  \item Falling and never touching the axes: $y\propto1/x$ or $1/x^{2}$.
+  \item Falling by equal \emph{fractions} in equal steps (halving each time): exponential decay.
+  \end{itemize}
+\item \textbf{Doubling test.} Double $x$ and see what $y$ does.
+  \begin{center}
+  \begin{tabular}{ll}
+  \toprule \textbf{Doubling $x$ makes $y$} & \textbf{Relation}\\ \midrule
+  doubles & $y\propto x$\\
+  becomes 4 times & $y\propto x^{2}$\\
+  becomes half & $y\propto1/x$\\
+  becomes one quarter & $y\propto1/x^{2}$\\
+  halves each fixed step in $x$ & exponential decay\\ \bottomrule
+  \end{tabular}
+  \end{center}
+\item \textbf{Product/ratio test with two points.} Pick two points $(x_1,y_1)$ and $(x_2,y_2)$ on the curve. If $y_1/x_1=y_2/x_2$ it is proportional; if $x_1y_1=x_2y_2$ it is inverse; if $y_1/x_1^{2}=y_2/x_2^{2}$ it is square.
+\item \textbf{Check with physics.} Use your knowledge of the chapter. A force--distance graph that falls is almost surely inverse-square; a charge--voltage graph is a line.
+\end{enumerate}
+
+\section*{8. Reading a graph in four seconds}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{4.2cm}p{3.6cm}p{5.6cm}}
+\toprule
+\textbf{Shape} & \textbf{Relation} & \textbf{Example}\\ \midrule
+Straight line through origin & $y\propto x$ & $s$--$t$ at constant speed, $V$--$I$ (Ohm), $Q$--$V$\\
+Straight line, positive intercept & $y=c+mx$ & $v$--$t$ with initial velocity $u$\\
+Straight line, negative slope & $y=c-mx$ & $v$--$t$ for retardation\\
+Parabola (opens upward) from origin & $y\propto x^{2}$ & $s$--$t$ with $u=0$, $E_k$--$v$, $P$--$I$\\
+Hyperbola (falls, never touches axes) & $y\propto 1/x$ & $\lambda$--$f$, $R$--$A$\\
+Inverse-square curve (steeper) & $y\propto 1/x^{2}$ & Coulomb $F$--$r$, gravitation, intensity--$r$\\
+Exponential decay & $y=y_0e^{-kx}$ & radioactive decay\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{trickbox}
+\begin{enumerate}
+\item \textbf{Slope $=\dfrac{\Delta y}{\Delta x}$}: read what $y/x$ means physically ($s/t=$ velocity, $v/t=$ acceleration, $V/I=R$).
+\item \textbf{Area under the curve}: read what $y\cdot x$ means ($v\cdot t=$ distance, $F\cdot s=$ work, $I\cdot t=$ charge).
+\item \textbf{Flip rule}: swapping the axes inverts the slope (slope of $V$--$I$ is $R$; slope of $I$--$V$ is $1/R$).
+\item \textbf{Steeper} means larger $y/x$ on that particular graph.
+\item \textbf{Intercepts} often equal an initial value ($u$, initial length, initial temperature, $-\phi$).
+\item \textbf{The same-looking line can mean different things.} A slanted line is uniform velocity on $s$--$t$ but uniform acceleration on $v$--$t$. Read the axes first.
+\item \textbf{Tangent vs chord.} On a curve, the slope at a point is the tangent's slope; the average over an interval is the slope of the chord.
+\end{enumerate}
+\end{trickbox}
+
+\begin{notebox}[Common mistakes]
+\begin{itemize}
+\item Calling a curve ``proportional''. Proportional always means a \emph{straight line through the origin}.
+\item Forgetting to check the axes before interpreting slope.
+\item Reading the area of a graph whose axes multiply to a meaningless quantity (area under $s$--$t$ is not a standard quantity).
+\item Taking $y$ as the horizontal axis; the first quantity in ``$y$--$x$ graph'' is the \emph{vertical} one.
+\end{itemize}
+\end{noteb
